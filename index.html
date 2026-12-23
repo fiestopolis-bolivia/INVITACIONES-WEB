@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f1ed">
+<title>Nuestra boda | Invitación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#f8f3ef; --paper2:#efe5df; --wine:#681b30; --wine2:#8b354b;
+ --ink:#4b3034; --gold:#b59a70; --muted:#8a7773; --white:#fffdfb;
+ --serif:'Cormorant Garamond',serif; --script:'Great Vibes',cursive;
+ --sans:'Montserrat',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300}
+button,a{font:inherit}
+button{cursor:pointer}
+.page{width:min(100%,520px);margin:auto;overflow:hidden;background:var(--paper);box-shadow:0 0 45px #4b303410}
+section{position:relative;padding:70px 26px;text-align:center;overflow:hidden}
+.eyebrow{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1,h2,h3,p{margin-top:0}
+h2{font:500 42px var(--script);color:var(--wine);margin:8px 0 18px}
+h3{font:500 22px var(--serif);letter-spacing:1px}
+p{font-size:12px;line-height:1.9}
+.rule{width:70px;height:1px;background:var(--gold);margin:20px auto}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--wine);color:white;padding:13px 23px;text-decoration:none;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;transition:.3s}
+.btn:hover{background:var(--wine2);transform:translateY(-2px)}
+.script{font-family:var(--script);color:var(--wine)}
+/* Portada y sobre */
+#intro{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at center,#fffdfb 0%,#f0e5df 100%)}
+.envelope{width:min(100%,360px);min-height:470px;border:1px solid #c8b69e;padding:12px;display:grid;place-items:center;position:relative;background:#f9f4f0}
+.envelope:before{content:"";position:absolute;inset:7px;border:1px solid #d9cbbb;pointer-events:none}
+.envelope-inner{position:relative;z-index:1;padding:55px 25px;text-align:center}
+.seal{width:58px;height:58px;border-radius:50%;background:var(--wine);color:#f8e9df;display:grid;place-items:center;margin:0 auto 25px;font:30px var(--script);box-shadow:0 5px 18px #681b3030}
+.envelope h1{font:48px var(--script);color:var(--wine);margin:10px 0}
+.envelope p{letter-spacing:2px;text-transform:uppercase;font-size:9px}
+.open-btn{margin-top:25px;border:1px solid var(--gold);background:transparent;color:var(--wine);padding:13px 22px;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+#intro.opened{animation:fadeAway .8s forwards;pointer-events:none}
+@keyframes fadeAway{to{opacity:0;visibility:hidden}}
+/* Hero */
+.hero{padding:0 0 54px}
+.hero-photo{height:470px;position:relative;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#f8f3ef)}
+.hero-names{position:relative;margin-top:-72px;z-index:2;padding:0 20px}
+.hero-names .names{font:clamp(54px,13vw,76px)/.85 var(--script);color:var(--wine)}
+.hero-names .amp{font:30px var(--serif);color:var(--gold);margin:8px}
+.hero-names .tag{font-size:9px;letter-spacing:4px;text-transform:uppercase;margin-top:18px}
+/* countdown */
+.countdown{display:flex;justify-content:center;gap:10px;margin:25px 0}
+.timebox{width:68px;padding:13px 4px;background:var(--wine);color:white;border-radius:3px}
+.timebox strong{display:block;font:27px var(--serif);font-weight:500}
+.timebox span{font-size:8px;letter-spacing:1px;text-transform:uppercase}
+.calendar{max-width:290px;margin:25px auto 0;border:1px solid #d9cbbb;padding:18px;background:#fffaf7}
+.cal-head{font:25px var(--script);color:var(--wine);margin-bottom:12px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;font-size:10px}
+.cal-grid span{padding:5px 0}
+.cal-grid .day{color:var(--gold);font-weight:600}
+.cal-grid .chosen{background:var(--wine);color:white;border-radius:50%}
+/* separadores y bloques */
+.soft{background:#f1e8e2}
+.wine-section{background:var(--wine);color:#fff7f2}
+.wine-section h2,.wine-section .script{color:#f6e5dc}
+.wine-section .eyebrow{color:#d6bd9b}
+.parents{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:25px}
+.parents h3{font-size:19px;color:var(--wine)}
+.parents p{font:17px var(--serif);line-height:1.5}
+.venue-grid{display:grid;gap:15px;margin-top:25px}
+.venue{background:#fffaf7;border:1px solid #e3d7cc;padding:25px 18px}
+.venue .symbol{font-size:29px;color:var(--gold);margin-bottom:10px}
+.venue h3{margin:4px 0}
+.venue .time{font:26px var(--serif);color:var(--wine)}
+/* Galería */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:25px}
+.gallery img{width:100%;height:190px;object-fit:cover}
+.gallery img:first-child{grid-row:span 2;height:389px}
+.timeline{max-width:320px;margin:30px auto 0;text-align:left;border-left:1px solid var(--gold);padding-left:25px}
+.event{position:relative;padding:0 0 24px}
+.event:before{content:"";position:absolute;left:-31px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--wine);border:2px solid var(--paper)}
+.event strong{font:25px var(--serif);color:var(--wine)}
+.event span{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.gift-card{border:1px solid #d7c6b7;padding:28px 20px;background:#fffaf7}
+.dress-dots{display:flex;justify-content:center;gap:10px;margin:20px}
+.dress-dots i{width:25px;height:25px;border-radius:50%;background:var(--wine)}
+.dress-dots i:nth-child(2){background:#b18b78}.dress-dots i:nth-child(3){background:#d7c9b8}.dress-dots i:nth-child(4){background:#6b6b5b}.dress-dots i:nth-child(5){background:#29272a}
+.recommendations{max-width:330px;margin:auto}
+.recommendations li{font-size:11px;line-height:2;text-align:left;margin-bottom:8px}
+.rsvp-box{background:#fffaf7;padding:25px;border:1px solid #e2d5ca;text-align:left}
+label{display:block;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin:15px 0 6px}
+input,select,textarea{width:100%;border:1px solid #d8c9bd;background:#fffdfb;padding:12px;color:var(--ink);font:12px var(--sans);border-radius:0}
+textarea{min-height:75px;resize:vertical}
+.music{position:fixed;right:17px;bottom:18px;z-index:5;width:46px;height:46px;border:1px solid #d8c7b5;border-radius:50%;background:var(--wine);color:white;font-size:18px;box-shadow:0 4px 15px #0002}
+footer{padding:35px 20px;background:var(--wine);color:#f8e9df;text-align:center}
+footer .script{font-size:38px;color:#f8e9df}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+.flower{position:absolute;color:#c7b49b;opacity:.38;font-size:28px;animation:float 7s ease-in-out infinite;pointer-events:none}
+.flower.one{top:22px;left:15px}.flower.two{right:18px;bottom:25px;animation-delay:2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-13px) rotate(12deg)}}
+@media(min-width:700px){body{padding:20px 0}.page{border-radius:4px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <section id="intro">
+    <div class="envelope">
+      <div class="envelope-inner">
+        <div class="seal" id="seal">M & L</div>
+        <div class="eyebrow">Tenemos algo que celebrar</div>
+        <h1 id="coverNames">Marcelo & Luciana</h1>
+        <div class="rule"></div>
+        <p>Con mucha alegría te invitamos<br>a compartir nuestra boda</p>
+        <button class="open-btn" id="openInvite">Abrir invitación ✦</button>
+      </div>
+    </div>
+  </section>
+
+  <header class="hero">
+    <div class="hero-photo"><img id="heroImage" src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85" alt="Fotografía de los novios"></div>
+    <div class="hero-names">
+      <div class="names" id="heroNames">Marcelo<br><span class="amp">&</span><br>Luciana</div>
+      <div class="tag">¡Nos casamos!</div>
+    </div>
+  </header>
+
+  <section class="reveal">
+    <span class="flower one">✿</span><span class="flower two">❀</span>
+    <div class="eyebrow">Reserva la fecha</div>
+    <h2 id="dateTitle">14 de agosto de 2027</h2>
+    <p>Falta muy poco para vivir un día inolvidable.</p>
+    <div class="countdown" id="countdown">
+      <div class="timebox"><strong id="days">000</strong><span>Días</span></div>
+      <div class="timebox"><strong id="hours">00</strong><span>Horas</span></div>
+      <div class="timebox"><strong id="minutes">00</strong><span>Min.</span></div>
+      <div class="timebox"><strong id="seconds">00</strong><span>Seg.</span></div>
+    </div>
+    <div class="calendar">
+      <div class="cal-head" id="calendarTitle">Agosto 2027</div>
+      <div class="cal-grid" id="calendarGrid"></div>
+    </div>
+  </section>
+
+  <section class="soft reveal">
+    <div class="eyebrow">Nuestro amor, nuestra historia</div>
+    <h2>Con la bendición de Dios<br>y nuestros padres</h2>
+    <div class="parents">
+      <div><div class="eyebrow">Padres del novio</div><h3 id="groomParents">Luis Pérez<br>María López</h3></div>
+      <div><div class="eyebrow">Padres de la novia</div><h3 id="brideParents">Eduardo Gutiérrez<br>Marina Sandoval</h3></div>
+    </div>
+    <div class="rule"></div>
+    <p id="message">Nos encantaría compartir contigo la alegría de comenzar esta nueva etapa de nuestras vidas.</p>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">Acompáñanos</div><h2>Ceremonia & recepción</h2>
+    <div class="venue-grid">
+      <article class="venue">
+        <div class="symbol">♧</div><div class="eyebrow">Ceremonia religiosa</div>
+        <div class="time" id="churchTime">15:00</div><h3 id="churchName">Iglesia La Campana</h3>
+        <p id="churchAddress">Dirección de la iglesia</p>
+        <a class="btn" id="churchMap" target="_blank" rel="noopener">Ver ubicación</a>
+      </article>
+      <article class="venue">
+        <div class="symbol">✧</div><div class="eyebrow">Recepción social</div>
+        <div class="time" id="partyTime">18:00</div><h3 id="partyName">Salón de Eventos Jardín</h3>
+        <p id="partyAddress">Dirección del salón</p>
+        <a class="btn" id="partyMap" target="_blank" rel="noopener">Ver ubicación</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="soft reveal">
+    <div class="eyebrow">Momentos para recordar</div><h2>Nuestra galería</h2>
+    <p>Un pequeño vistazo a nuestra historia.</p>
+    <div class="gallery" id="gallery">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85" alt="Foto de los novios">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85" alt="Celebración">
+      <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=700&q=85" alt="Recuerdo de pareja">
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">Celebremos juntos</div><h2>Itinerario</h2>
+    <div class="timeline" id="timeline">
+      <div class="event"><strong>15:00</strong><span>Ceremonia religiosa</span></div>
+      <div class="event"><strong>18:00</strong><span>Recepción social</span></div>
+      <div class="event"><strong>19:00</strong><span>Entrada de los novios</span></div>
+      <div class="event"><strong>21:00</strong><span>Cena</span></div>
+    </div>
+  </section>
+
+  <section class="wine-section reveal">
+    <div class="eyebrow">Un detalle de cariño</div><h2>Sugerencia de regalos</h2>
+    <p id="giftText">Tu presencia es nuestro mejor regalo. Si deseas obsequiarnos algo, hemos preparado una opción especial.</p>
+    <a class="btn" id="giftButton" href="#" target="_blank" rel="noopener" style="background:#f7eee8;color:var(--wine)">Ver sugerencia</a>
+  </section>
+
+  <section class="soft reveal">
+    <div class="eyebrow">Dress code</div><h2>Código de vestimenta</h2>
+    <h3 id="dressCode">Formal / Elegante</h3>
+    <div class="dress-dots"><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="dressNote">Agradecemos reservar el color blanco exclusivamente para la novia.</p>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">Para disfrutar al máximo</div><h2>Recomendaciones</h2>
+    <ul class="recommendations" id="recommendations">
+      <li>Te recomendamos llegar con anticipación.</li>
+      <li>Por favor, silencia tu celular durante la ceremonia.</li>
+      <li>¡Ven con muchas ganas de celebrar!</li>
+    </ul>
+  </section>
+
+  <section class="wine-section reveal">
+    <div class="eyebrow">Queremos contar contigo</div><h2>Confirma tu asistencia</h2>
+    <p>Ayúdanos confirmando tu presencia antes de la fecha indicada.</p>
+    <div class="rsvp-box">
+      <form id="rsvpForm">
+        <label for="guestName">Nombre y apellido</label><input id="guestName" required placeholder="Escribe tu nombre">
+        <label for="attendance">¿Asistirás?</label>
+        <select id="attendance"><option value="Sí, asistiré">Sí, asistiré</option><option value="No podré asistir">No podré asistir</option></select>
+        <label for="passes">Número de pases</label>
+        <select id="passes"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        <label for="guestMessage">Mensaje para los novios (opcional)</label><textarea id="guestMessage" placeholder="Déjanos tus buenos deseos"></textarea>
+        <button class="btn" type="submit" style="margin-top:18px;width:100%">Enviar confirmación</button>
+      </form>
+    </div>
+    <p style="font-size:9px;margin-top:15px">La confirmación se enviará por WhatsApp.</p>
+  </section>
+  <footer>
+    <div class="eyebrow">Con todo nuestro amor</div>
+    <div class="script" id="footerNames">Marcelo & Luciana</div>
+    <p>¡Te esperamos!</p>
+  </footer>
+</div>
+
+<button class="music" id="musicButton" aria-label="Reproducir música" title="Música">♫</button>
+<audio id="backgroundMusic" loop preload="none"></audio>
+
+<script>
+/* ==========================================================
+   CONFIGURACIÓN DE CADA CLIENTE
+   Edita únicamente los datos de este bloque para reutilizar
+   la plantilla con otra pareja.
+   ========================================================== */
+const CONFIG = {
+  novio: "Marcelo",
+  novia: "Luciana",
+  iniciales: "M & L",
+
+  // Formato: AAAA-MM-DDTHH:MM:SS  (hora local del evento)
+  fecha: "2027-08-14T15:00:00",
+  horaCeremonia: "15:00",
+  horaRecepcion: "18:00",
+
+  fotoPortada: "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85",
+  fotosGaleria: [
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=700&q=85"
+  ],
+
+  padresNovio: "Luis Pérez\nMaría López",
+  padresNovia: "Eduardo Gutiérrez\nMarina Sandoval",
+  mensaje: "Nos encantaría compartir contigo la alegría de comenzar esta nueva etapa de nuestras vidas.",
+
+  iglesia: "Iglesia La Campana",
+  direccionIglesia: "Dirección de la iglesia",
+  ubicacionIglesia: "Iglesia La Campana, Bolivia",
+  salon: "Salón de Eventos Jardín",
+  direccionSalon: "Dirección del salón",
+  ubicacionSalon: "Salón de Eventos Jardín, Bolivia",
+
+  itinerario: [
+    ["15:00", "Ceremonia religiosa"],
+    ["18:00", "Recepción social"],
+    ["19:00", "Entrada de los novios"],
+    ["21:00", "Cena"]
+  ],
+
+  textoRegalos: "Tu presencia es nuestro mejor regalo. Si deseas obsequiarnos algo, hemos preparado una opción especial.",
+  enlaceRegalos: "https://ejemplo.com/mesa-de-regalos",
+  vestimenta: "Formal / Elegante",
+  notaVestimenta: "Agradecemos reservar el color blanco exclusivamente para la novia.",
+  recomendaciones: [
+    "Te recomendamos llegar con anticipación.",
+    "Por favor, silencia tu celular durante la ceremonia.",
+    "¡Ven con muchas ganas de celebrar!"
+  ],
+
+  // Número de WhatsApp con código de país, sin + ni espacios.
+  // Bolivia: 591 seguido del número. Ejemplo: 59170000000
+  whatsappNovios: "59170000000",
+
+  // Sube tu archivo musical al repositorio, por ejemplo: musica.mp3
+  musica: "musica.mp3"
+};
+/* ================= FIN DE CONFIGURACIÓN ================= */
+
+const $ = id => document.getElementById(id);
+const fecha = new Date(CONFIG.fecha);
+const nombreCompleto = `${CONFIG.novio} & ${CONFIG.novia}`;
+
+function setText(id, value){ $(id).textContent = value; }
+function mapsUrl(place){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place); }
+
+setText("seal", CONFIG.iniciales);
+setText("coverNames", nombreCompleto);
+setText("heroNames", "");
+$("heroNames").innerHTML = `${CONFIG.novio}<br><span class="amp">&</span><br>${CONFIG.novia}`;
+setText("footerNames", nombreCompleto);
+$("heroImage").src = CONFIG.fotoPortada;
+$("backgroundMusic").src = CONFIG.musica;
+setText("dateTitle", new Intl.DateTimeFormat("es-BO",{day:"numeric",month:"long",year:"numeric"}).format(fecha));
+setText("groomParents", CONFIG.padresNovio);
+setText("brideParents", CONFIG.padresNovia);
+$("groomParents").style.whiteSpace = $("brideParents").style.whiteSpace = "pre-line";
+setText("message", CONFIG.mensaje);
+setText("churchTime", CONFIG.horaCeremonia);
+setText("partyTime", CONFIG.horaRecepcion);
+setText("churchName", CONFIG.iglesia);
+setText("churchAddress", CONFIG.direccionIglesia);
+setText("partyName", CONFIG.salon);
+setText("partyAddress", CONFIG.direccionSalon);
+$("churchMap").href = mapsUrl(CONFIG.ubicacionIglesia);
+$("partyMap").href = mapsUrl(CONFIG.ubicacionSalon);
+setText("giftText", CONFIG.textoRegalos);
+$("giftButton").href = CONFIG.enlaceRegalos;
+setText("dressCode", CONFIG.vestimenta);
+setText("dressNote", CONFIG.notaVestimenta);
+
+$("gallery").innerHTML = CONFIG.fotosGaleria.map((src,i)=>`<img src="${src}" alt="Fotografía ${i+1}" loading="lazy">`).join("");
+$("timeline").innerHTML = CONFIG.itinerario.map(([time,event])=>`<div class="event"><strong>${time}</strong><span>${event}</span></div>`).join("");
+$("recommendations").innerHTML = CONFIG.recomendaciones.map(item=>`<li>${item}</li>`).join("");
+
+function renderCalendar(){
+  const year=fecha.getFullYear(), month=fecha.getMonth(), selected=fecha.getDate();
+  setText("calendarTitle",new Intl.DateTimeFormat("es-BO",{month:"long",year:"numeric"}).format(fecha));
+  const first=new Date(year,month,1).getDay();
+  const offset=(first+6)%7; // lunes primero
+  const total=new Date(year,month+1,0).getDate();
+  const labels=["L","M","M","J","V","S","D"];
+  let cells=labels.map(x=>`<span class="day">${x}</span>`).join("");
+  for(let i=0;i<offset;i++) cells+="<span></span>";
+  for(let d=1;d<=total;d++) cells+=`<span class="${d===selected?'chosen':''}">${d}</span>`;
+  $("calendarGrid").innerHTML=cells;
+}
+renderCalendar();
+
+function updateCountdown(){
+  const diff=fecha.getTime()-Date.now();
+  if(diff<=0){setText("countdown","¡Hoy celebramos nuestro amor!");return;}
+  setText("days",Math.floor(diff/86400000));
+  setText("hours",String(Math.floor(diff/3600000)%24).padStart(2,"0"));
+  setText("minutes",String(Math.floor(diff/60000)%60).padStart(2,"0"));
+  setText("seconds",String(Math.floor(diff/1000)%60).padStart(2,"0"));
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+$("openInvite").addEventListener("click",()=>{
+  $("intro").classList.add("opened");
+  setTimeout(()=>$("intro").style.display="none",850);
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+const music=$("backgroundMusic"), musicButton=$("musicButton");
+let playing=false;
+musicButton.addEventListener("click",async()=>{
+  try{
+    if(!playing){await music.play();playing=true;musicButton.textContent="Ⅱ";}
+    else{music.pause();playing=false;musicButton.textContent="♫";}
+  }catch(e){alert("No se pudo reproducir la música. Comprueba que el archivo indicado en CONFIG esté subido al repositorio.");}
+});
+music.addEventListener("ended",()=>{playing=false;musicButton.textContent="♫";});
+
+$("rsvpForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const phone=CONFIG.whatsappNovios.replace(/\D/g,"");
+  if(!phone || phone==="59170000000"){
+    alert("Configura el número de WhatsApp de los novios en CONFIG.whatsappNovios antes de publicar.");
+    return;
+  }
+  const msg=[
+    "¡Hola! Confirmación de asistencia a la boda de "+nombreCompleto,
+    "Nombre: "+$("guestName").value,
+    "Asistencia: "+$("attendance").value,
+    "Número de pases: "+$("passes").value,
+    "Mensaje: "+$("guestMessage").value
+  ].join("\n");
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
